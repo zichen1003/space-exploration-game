@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward — Survey of the Vela Drift</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Starward: pilot the survey ship SS Kestrel across the Vela Drift, scan planets and chart the sector"></canvas>
+
+<header id="hud">
+  <div class="brand">STARWARD <span>Vela Drift Survey</span></div>
+  <div class="gauges">
+    <div class="gauge"><label>FUEL</label><div class="bar"><div id="fuel-bar"></div></div><b id="fuel-num">100</b></div>
+    <div class="gauge"><label>HULL</label><div class="bar"><div id="hull-bar"></div></div><b id="hull-num">100</b></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><label>CREDITS</label><b id="credits">0</b></div>
+    <div class="stat"><label>SURVEY</label><b id="survey">0%</b></div>
+    <div class="stat"><label>SOL</label><b id="sol">1.0</b></div>
+  </div>
+</header>
+
+<aside id="log-panel">
+  <h2>SURVEY LOG</h2>
+  <p id="nearest">Nearest: —</p>
+  <ul id="log-list"></ul>
+  <div class="actions">
+    <button id="btn-scan" type="button">SCAN&nbsp;[E]</button>
+    <button id="btn-dock" type="button">DOCK&nbsp;[F]</button>
+    <button id="btn-rescue" type="button" hidden>RESCUE TUG&nbsp;(−50 cr)</button>
+  </div>
+</aside>
+
+<footer id="hint">WASD / arrows — thrust &nbsp;·&nbsp; E — scan &nbsp;·&nbsp; F — dock &nbsp;·&nbsp; click a world — set course &nbsp;·&nbsp; M — mute</footer>
+
+<div id="overlay-title" class="overlay">
+  <div class="card">
+    <p class="kicker">MAKE.FUN · A SPACE EXPLORATION GAME</p>
+    <h1>STARWARD</h1>
+    <p class="sub">Survey of the Vela Drift</p>
+    <p class="story">Twelve worlds. One ship, the <b>SS Kestrel</b>, and a tank of fuel that
+    will not stretch to all of them. Scan what you pass, dock where it pays,
+    and chart the whole sector before the fuel — or the rocks — end the trip.</p>
+    <p class="goal">Chart all 12 worlds to complete the survey. Refuel free at Halcyon Waystation.</p>
+    <button id="btn-start" type="button">LAUNCH SURVEY</button>
+    <p class="controls">WASD / arrows thrust · E scan · F dock · click a world to set course · M mute</p>
+  </div>
+</div>
+
+<div id="overlay-win" class="overlay" hidden>
+  <div class="card">
+    <p class="kicker">SURVEY COMPLETE</p>
+    <h1>SECTOR CHARTED</h1>
+    <p class="story" id="win-stats"></p>
+    <p class="goal">Every world in the Vela Drift now has a name, a number and a story.
+    The Kestrel comes home with a full log.</p>
+    <button id="btn-again-win" type="button">SURVEY AGAIN</button>
+  </div>
+</div>
+
+<div id="overlay-lose" class="overlay" hidden>
+  <div class="card">
+    <p class="kicker">MISSION LOST</p>
+    <h1 id="lose-title">THE KESTREL IS DARK</h1>
+    <p class="story" id="lose-stats"></p>
+    <button id="btn-again-lose" type="button">TRY AGAIN</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
